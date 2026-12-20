@@ -1,0 +1,54 @@
+name: 更新ファイルの照合と公開
+on:
+  push:
+    branches: [main]
+    paths: [release.json]
+concurrency:
+  group: publish-${{ github.repository }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'kenji-toyoda-gif/codex-chat-bridge-releases'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 署名検証済みの配布一覧と公開予定ファイルを照合
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import base64, json, os, re, subprocess
+          def api(path, *extra):
+              return json.loads(subprocess.check_output(["gh","api","repos/"+os.environ["GITHUB_REPOSITORY"]+"/"+path,*extra]))
+          def check(ok, text):
+              if not ok:
+                  raise SystemExit(text)
+          sha = os.environ["GITHUB_SHA"]
+          doc = json.loads(base64.b64decode(api("contents/release.json?ref="+sha)["content"]))
+          tag = doc["tag"]
+          check(re.fullmatch(r"v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)",tag), "不正な版です")
+          expected = doc["assets"]
+          check(set(expected) == {"Bridge-Mac-arm64.zip","Bridge-Mac-arm64-User.zip","Bridge-Windows-x64.zip","Mac-arm64.json","Windows-x64.json"}, "公開点数またはファイル名が違います")
+          def verify(row):
+              check(row["tag_name"] == tag and not row["prerelease"] and len(row["assets"]) == len(expected), "リリースが一致しません")
+              check({a["name"] for a in row["assets"]} == set(expected), "ファイルが一致しません")
+              for a in row["assets"]:
+                  digest = expected[a["name"]]
+                  check(a["state"]=="uploaded" and re.fullmatch("[0-9a-f]{64}",digest) and a["digest"] == "sha256:"+digest, "ファイルの照合に失敗しました")
+          releases = api("releases?per_page=100")
+          candidates = [r for r in releases if r["tag_name"]==tag]
+          check(len(candidates)==1, "配布候補を特定できません")
+          release = candidates[0]
+          verify(release)
+          check(api("git/ref/heads/main")["object"]["sha"] == sha, "新しい変更があります")
+          if release["draft"]:
+              for r in releases:
+                  if not r["draft"] and not r["prerelease"] and re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+",r["tag_name"]):
+                      check(tuple(map(int,tag[1:].split("."))) > tuple(map(int,r["tag_name"][1:].split("."))), "古い配布版には戻せません")
+              api("releases/"+str(release["id"]), "-X", "PATCH", "-F", "draft=false", "-f", "make_latest=true", "-f", "target_commitish="+sha)
+          latest = api("releases/latest")
+          verify(latest)
+          check(not latest["draft"], "公開できませんでした")
+          print("配布用リポジトリで公開を確認", tag, sha, latest["html_url"])
