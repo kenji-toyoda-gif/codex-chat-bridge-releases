@@ -1,0 +1,10 @@
+{
+  "assets": {
+    "Bridge-Mac-arm64-User.zip": "e31c8aede8601da601ec6c3ca2e778daf956d75a23a785867e10936280aea3ea",
+    "Bridge-Mac-arm64.zip": "42ad84aad1dc92639c55d49b078baf7666c131e0a14002c43d5ed09bf0099043",
+    "Bridge-Windows-x64.zip": "79f701719cab61530a65ef17a71eb9a48e90de0e3f1187f5adc8aefae7146226",
+    "Mac-arm64.json": "0940cf0b89cc1833cd8a2c814b3e5d413de7cdfc77ff7bae464aceaf96269e17",
+    "Windows-x64.json": "5e56a5d2d221d07825a8d88473f256856fb42fafa6c88d41686d7c16f77d24e1"
+  },
+  "tag": "v0.3.14"
+}
