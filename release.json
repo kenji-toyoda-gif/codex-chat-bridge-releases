@@ -1,10 +1,10 @@
 {
   "assets": {
-    "Bridge-Mac-arm64-User.zip": "e31c8aede8601da601ec6c3ca2e778daf956d75a23a785867e10936280aea3ea",
-    "Bridge-Mac-arm64.zip": "42ad84aad1dc92639c55d49b078baf7666c131e0a14002c43d5ed09bf0099043",
-    "Bridge-Windows-x64.zip": "79f701719cab61530a65ef17a71eb9a48e90de0e3f1187f5adc8aefae7146226",
-    "Mac-arm64.json": "0940cf0b89cc1833cd8a2c814b3e5d413de7cdfc77ff7bae464aceaf96269e17",
-    "Windows-x64.json": "5e56a5d2d221d07825a8d88473f256856fb42fafa6c88d41686d7c16f77d24e1"
+    "Bridge-Mac-arm64-User.zip": "505bd5b31d499c718f397833df5206447989ebfec80f1d1cf43c20ae2c03d42c",
+    "Bridge-Mac-arm64.zip": "0edb2c924e25599371843ccbd33a8451d0b2e27da1acfde294fe7db0704aefee",
+    "Bridge-Windows-x64.zip": "af248623a55438cb56e551ba341ae1d0d89c0cbdfb09c750a63df6bd03580d5e",
+    "Mac-arm64.json": "8cb80877cdcbfec86cc7eb96f71c82434f8c9153ea1159a5ae2c1b28524fc5a9",
+    "Windows-x64.json": "1bb89e3aeff13eb01c8009aae71dcc9c3dcb958056d99e506f6e7fe7b706a18b"
   },
-  "tag": "v0.3.14"
+  "tag": "v0.3.15"
 }
